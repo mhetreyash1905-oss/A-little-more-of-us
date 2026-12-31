@@ -64,8 +64,11 @@ function notifyChoice(choice: "yes" | "no") {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ choice }),
+      cache: "no-store",
       keepalive: true,
-    }).catch(() => {});
+    }).catch((err) => {
+      console.error("Response notification failed:", err);
+    });
   } catch {
     // Keep the UI experience smooth even if offline.
   }

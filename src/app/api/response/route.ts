@@ -30,7 +30,7 @@ export async function POST(request: Request) {
   const timestamp = new Date().toLocaleString("en-IN", {
     timeZone: "Asia/Kolkata",
     dateStyle: "medium",
-    timeStyle: "short",
+    timeStyle: "medium",
   });
 
   const isYes = choice === "yes";
@@ -59,17 +59,21 @@ export async function POST(request: Request) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
+      cache: "no-store",
     });
 
     if (!discordRes.ok) {
+      const errText = await discordRes.text().catch(() => "");
+      console.error(`Discord webhook failed: ${discordRes.status} ${errText}`);
       return NextResponse.json(
         { ok: false, error: `Discord returned ${discordRes.status}` },
         { status: 502 }
       );
     }
 
-    return NextResponse.json({ ok: true });
-  } catch {
+    return NextResponse.json({ ok: true, sentAt: timestamp });
+  } catch (err) {
+    console.error("Failed to reach Discord webhook:", err);
     return NextResponse.json(
       { ok: false, error: "Failed to reach Discord webhook." },
       { status: 502 }
