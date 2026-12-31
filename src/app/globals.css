@@ -1,26 +1,132 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #fdf7f6;
+  --paper-warm: #f8eceb;
+  --white-rose: #fffcfb;
+  --rose-ink: #4a232d;
+  --rose-muted: #7f525d;
+  --petal: #d47287;
+  --petal-deep: #b8546b;
+  --petal-soft: #f0cad2;
+  --petal-wash: #fae7eb;
+  --sage: #677d6d;
+  --sage-soft: #d9e2da;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-paper-warm: var(--paper-warm);
+  --color-white-rose: var(--white-rose);
+  --color-rose-ink: var(--rose-ink);
+  --color-rose-muted: var(--rose-muted);
+  --color-petal: var(--petal);
+  --color-petal-deep: var(--petal-deep);
+  --color-petal-soft: var(--petal-soft);
+  --color-petal-wash: var(--petal-wash);
+  --color-sage: var(--sage);
+  --color-sage-soft: var(--sage-soft);
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-hand: var(--font-caveat), cursive;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background: var(--paper);
+  color: var(--rose-ink);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(ellipse 80% 55% at 12% 8%, rgba(246, 214, 222, 0.55), transparent 65%),
+    radial-gradient(ellipse 65% 50% at 88% 92%, rgba(244, 209, 218, 0.5), transparent 65%);
+  color: var(--rose-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  min-height: 100svh;
+}
+
+/* Subtle archival cotton paper grain */
+.paper-grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Delicate lined letter stationery */
+.letter-sheet {
+  background-color: var(--white-rose);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 35px,
+    rgba(212, 114, 135, 0.11) 36px
+  );
+  box-shadow:
+    0 24px 60px -28px rgba(74, 35, 45, 0.18),
+    0 2px 8px -2px rgba(74, 35, 45, 0.06),
+    inset 0 0 0 1px rgba(212, 114, 135, 0.16);
+}
+
+/* Masking tape strip for scrapbook polaroids */
+.tape-strip {
+  background: rgba(255, 248, 244, 0.78);
+  border-top: 1px solid rgba(212, 114, 135, 0.16);
+  border-bottom: 1px solid rgba(212, 114, 135, 0.16);
+  box-shadow: 0 2px 6px rgba(74, 35, 45, 0.08);
+  backdrop-filter: blur(2px);
+}
+
+.polaroid-frame {
+  background: var(--white-rose);
+  box-shadow:
+    0 18px 40px -20px rgba(74, 35, 45, 0.24),
+    0 2px 6px rgba(74, 35, 45, 0.07),
+    inset 0 0 0 1px rgba(212, 114, 135, 0.12);
+}
+
+/* Accessible focus ring */
+a:focus-visible,
+button:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--petal-deep);
+  outline-offset: 3px;
+}
+
+/* Soft petal drift */
+@keyframes petalDrift {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.75;
+  }
+  88% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(42px, 108vh, 0) rotate(165deg);
+    opacity: 0;
+  }
+}
+
+.petal-float {
+  animation: petalDrift linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petal-float {
+    animation: none;
+    opacity: 0.22;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }
